@@ -57,7 +57,7 @@
         <item name="android:textColorHint">@color/input_box_hint_color</item>
         <item name="android:padding">15dp</item>
         <item name="android:drawablePadding">12dp</item>
-        <item name="android:background">@drawable/custom_inputBox_color</item>
+        <item name="android:background">@drawable/custom_inputbox_bgcolor</item>
         <item name="backgroundTint">@null</item>
         <item name="android:textStyle">bold</item>
     </style>
