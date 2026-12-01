@@ -33,7 +33,7 @@ public class Login_Page extends AppCompatActivity {
 
         // pehle se login hai to seedha MainActivity pe jayega login screen nahi dikhegi
         if (sp.getString(Constaint.USER_EMAIL, null) != null) {
-            Intent home = new Intent(Login_Page.this, MainActivity.class);
+            Intent home = new Intent(Login_Page.this, Dashboard.class);
             home.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(home);
             finish();
@@ -97,7 +97,7 @@ public class Login_Page extends AppCompatActivity {
             Cursor cursor = db.rawQuery(checkUser, new String[]{email_text, password_text});
 
             if (cursor.getCount() > 0) {
-                // 1  name  email  contact  password
+
                 while (cursor.moveToNext()) {
                     sp.edit().putString(Constaint.USER_ID, cursor.getString(0)).commit();
                     sp.edit().putString(Constaint.USER_NAME, cursor.getString(1)).commit();
@@ -109,7 +109,7 @@ public class Login_Page extends AppCompatActivity {
 
 
 
-                Intent intent = new Intent(Login_Page.this, MainActivity.class);
+                Intent intent = new Intent(Login_Page.this, Dashboard.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
                 finish();

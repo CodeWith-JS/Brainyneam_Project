@@ -53,14 +53,14 @@ public class Dashboard extends AppCompatActivity {
 
 
 
-        // ---------- LOGOUT ----------
+
         btnLogout.setOnClickListener(view -> {
             sp.edit().clear().commit();   // saved session hata do
             Toast.makeText(Dashboard.this, "Logged out successfully", Toast.LENGTH_SHORT).show();
             goToLogin();
         });
 
-        // ---------- DELETE PROFILE ----------
+
         btnDeleteProfile.setOnClickListener(view ->
                 new AlertDialog.Builder(Dashboard.this)
                         .setTitle("Delete Profile")
@@ -69,9 +69,11 @@ public class Dashboard extends AppCompatActivity {
                         .setNegativeButton("Cancel", null)
                         .show());
 
-        // abhi in teen buttons ka kaam baad me add karenge
+
         btnProfile.setOnClickListener(view ->
-                Toast.makeText(Dashboard.this, "Profile - coming soon", Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(Dashboard.this, Profile.class)));
+
+        //baad me create
         btnCategory.setOnClickListener(view ->
                 Toast.makeText(Dashboard.this, "Category - coming soon", Toast.LENGTH_SHORT).show());
         btnWishlist.setOnClickListener(view ->

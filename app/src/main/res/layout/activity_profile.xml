@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/AppPage"
+    android:id="@+id/main"
+    tools:context=".Profile">
+
+    <TextView
+        style="@style/AppTitle"
+        android:layout_gravity="center"
+        android:layout_marginTop="60dp"
+        android:layout_marginBottom="40dp"
+        android:text="My Profile" />
+
+    <EditText
+        android:id="@+id/profileName"
+        style="@style/AppEditText"
+        android:hint="Name"
+        android:inputType="textPersonName"
+        android:drawableStart="@drawable/user_svgrepo_com" />
+
+
+    <EditText
+        android:id="@+id/profileEmail"
+        style="@style/AppEditText"
+        android:hint="Email"
+        android:inputType="textEmailAddress"
+        android:focusable="false"
+        android:cursorVisible="false"
+        android:drawableStart="@drawable/email_svgrepo_com" />
+
+    <EditText
+        android:id="@+id/profileContact"
+        style="@style/AppEditText"
+        android:hint="Contact Number"
+        android:inputType="phone"
+        android:maxLength="10"
+        android:drawableStart="@drawable/phone_svgrepo_com" />
+
+    <Button
+        android:id="@+id/btnUpdateProfile"
+        style="@style/AppButton"
+        android:layout_gravity="center"
+        android:text="Update Profile" />
+
+    <TextView
+        android:id="@+id/btnBackProfile"
+        style="@style/AppLink"
+        android:layout_gravity="center"
+        android:layout_marginTop="25dp"
+        android:text="Back To Dashboard" />
+
+</LinearLayout>
