@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingTop="150dp"
+    tools:context=".Dashboard">
+
+
+  <TextView
+      style="@style/AppTitle"
+      android:layout_gravity="center"
+
+      android:text="Welcome Here " />
+  <Button
+      android:id="@+id/btndeleteprofile"
+      style="@style/AppButton"
+      android:text="delete profile"
+      android:layout_marginTop="15dp"
+      android:layout_gravity="center"/>
+
+  <Button
+      android:id="@+id/btnlogoutprofile"
+      style="@style/AppButton"
+      android:text="logout"
+      android:layout_marginTop="15dp"
+      android:layout_gravity="center"/>
+
+  <Button
+      android:id="@+id/btnprofile"
+      style="@style/AppButton"
+      android:text="profile"
+      android:layout_marginTop="15dp"
+      android:layout_gravity="center"/>
+
+  <Button
+      android:id="@+id/btncategory"
+      style="@style/AppButton"
+      android:text="category"
+      android:layout_marginTop="15dp"
+      android:layout_gravity="center"/>
+
+  <Button
+      android:id="@+id/btnwishlist"
+      style="@style/AppButton"
+      android:text="wishlist"
+      android:layout_marginTop="15dp"
+      android:layout_gravity="center"/>
+
+  </LinearLayout>

@@ -1,6 +1,8 @@
 package com.example.brainyneamproject;
 
 import android.content.Intent;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.Button;
@@ -11,89 +13,94 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class Forget_Page extends AppCompatActivity {
 
-    private EditText email, passwordNew, passwordConfirm;
-    private Button btnChangePassword;
-    private UserInfo userInfo;
+    EditText email, passwordNew, passwordConfirm;
+    Button btnChangePassword;
+    SQLiteDatabase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_forget_page);
 
-        userInfo = new UserInfo(this);
+        // database open/create + table create
+        db = openOrCreateDatabase(Constaint.DBNAME, MODE_PRIVATE, null);
+        db.execSQL(Constaint.CREATE_USER_TABLE);
 
         email = findViewById(R.id.email);
         passwordNew = findViewById(R.id.password_new);
         passwordConfirm = findViewById(R.id.password_confirm);
         btnChangePassword = findViewById(R.id.btnchangepassword);
 
-        // Pre-fill email if user typed it on the Login page
+        // login page pe email likha ho to yaha automatic aa jayega
         String prefillEmail = getIntent().getStringExtra("email");
         if (prefillEmail != null && !prefillEmail.isEmpty()) {
             email.setText(prefillEmail);
         }
 
-        btnChangePassword.setOnClickListener(v -> attemptChangePassword());
-    }
+        btnChangePassword.setOnClickListener(view -> {
+            String email_text = email.getText().toString().trim().toLowerCase();
+            String password_text = passwordNew.getText().toString();
+            String confirm_password_text = passwordConfirm.getText().toString();
 
-    private void attemptChangePassword() {
-        String emailText = email.getText().toString().trim();
-        String pass = passwordNew.getText().toString();
-        String confirm = passwordConfirm.getText().toString();
+            // validation
+            if (email_text.isEmpty()) {
+                email.setError("Enter Email");
+                email.requestFocus();
+                return;
+            }
+            if (!Patterns.EMAIL_ADDRESS.matcher(email_text).matches()) {
+                email.setError("Enter a valid email address");
+                email.requestFocus();
+                return;
+            }
+            if (password_text.isEmpty()) {
+                passwordNew.setError("Enter New Password");
+                passwordNew.requestFocus();
+                return;
+            }
+            if (password_text.length() < 6) {
+                passwordNew.setError("Password must be 6 characters long");
+                passwordNew.requestFocus();
+                return;
+            }
+            if (!password_text.matches(".*[A-Za-z].*") || !password_text.matches(".*[0-9].*")) {
+                passwordNew.setError("Password must contain letters and numbers");
+                passwordNew.requestFocus();
+                return;
+            }
+            if (confirm_password_text.isEmpty()) {
+                passwordConfirm.setError("Enter Confirm Password");
+                passwordConfirm.requestFocus();
+                return;
+            }
+            if (!confirm_password_text.equals(password_text)) {
+                passwordConfirm.setError("Password does not match");
+                passwordConfirm.requestFocus();
+                return;
+            }
 
+            // email database me hai ya nahi
+            String checkUser = "SELECT * FROM user WHERE email = ?";
+            Cursor cursor = db.rawQuery(checkUser, new String[]{email_text});
 
-        if (emailText.isEmpty()) {
-            email.setError("Email is required");
-            email.requestFocus();
-            return;
-        }
-        if (!Patterns.EMAIL_ADDRESS.matcher(emailText).matches()) {
-            email.setError("Enter a valid email address");
-            email.requestFocus();
-            return;
-        }
-        if (!userInfo.userExists(emailText)) {
-            email.setError("No account found with this email");
-            email.requestFocus();
-            return;
-        }
+            if (cursor.getCount() > 0) {
+                cursor.close();
+                String updateUser = "UPDATE user SET password = ? WHERE email = ?";
+                db.execSQL(updateUser, new Object[]{password_text, email_text});
 
+                Toast.makeText(Forget_Page.this, "Password changed successfully. Please login.", Toast.LENGTH_LONG).show();
 
-        if (pass.isEmpty()) {
-            passwordNew.setError("New password is required");
-            passwordNew.requestFocus();
-            return;
-        }
-        if (pass.length() < 6) {
-            passwordNew.setError("Password must be at least 6 characters");
-            passwordNew.requestFocus();
-            return;
-        }
-        if (!pass.matches(".*[A-Za-z].*") || !pass.matches(".*[0-9].*")) {
-            passwordNew.setError("Password must contain letters and numbers");
-            passwordNew.requestFocus();
-            return;
-        }
-        if (confirm.isEmpty()) {
-            passwordConfirm.setError("Please confirm your password");
-            passwordConfirm.requestFocus();
-            return;
-        }
-        if (!pass.equals(confirm)) {
-            passwordConfirm.setError("Passwords do not match");
-            passwordConfirm.requestFocus();
-            return;
-        }
-
-        //update ke baad login page pe jayega
-        userInfo.updatePassword(emailText, pass);
-        Toast.makeText(this, "Password changed successfully. Please login.",
-                Toast.LENGTH_LONG).show();
-
-        Intent i = new Intent(Forget_Page.this, Login_Page.class);
-        i.putExtra("email", emailText);
-        i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        startActivity(i);
-        finish();
+                // update ke baad login page pe jayega
+                Intent intent = new Intent(Forget_Page.this, Login_Page.class);
+                intent.putExtra("email", email_text);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(intent);
+                finish();
+            } else {
+                cursor.close();
+                email.setError("No account found with this email");
+                email.requestFocus();
+            }
+        });
     }
 }

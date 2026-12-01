@@ -3,15 +3,19 @@
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/AppPage"
     android:id="@+id/main"
+    android:paddingTop="50dp"
     tools:context=".Signup_Page">
 
     <TextView
         style="@style/AppTitle"
         android:text="Create Account"
-        android:textSize="30sp" />
+        android:textSize="30sp"
+        android:layout_gravity="center"
+        android:paddingTop="15dp"/>
 
     <TextView
         style="@style/AppSubtitle"
+        android:layout_gravity="center"
         android:text=" Create Account For Using this app " />
 
     <EditText
@@ -52,7 +56,9 @@
     <Button
         android:id="@+id/btnSignup"
         style="@style/AppButton"
-        android:text="Sign Up" />
+        android:text="Sign Up"
+        android:layout_marginTop="8dp"
+        android:layout_gravity="center"/>
 
     <TextView
         android:id="@+id/btnSignIn"
@@ -61,5 +67,6 @@
         android:layout_height="wrap_content"
         style="@style/AppLink"
         android:layout_marginTop="25dp"
+        android:layout_gravity="center"
         />
 </LinearLayout>

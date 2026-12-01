@@ -3,10 +3,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/AppPage"
     android:id="@+id/main"
+    android:paddingTop="50dp"
     tools:context=".Login_Page">
+
 
     <TextView
         style="@style/AppTitle"
+
+        android:paddingTop="150dp"
         android:text="Login Here" />
 
     <TextView
@@ -16,9 +20,9 @@
     <EditText
         android:id="@+id/email"
         style="@style/AppEditText"
+        android:drawableStart="@drawable/email_svgrepo_com"
         android:hint="Email"
-        android:inputType="textEmailAddress"
-        android:drawableStart="@drawable/email_svgrepo_com" />
+        android:inputType="textEmailAddress" />
 
     <EditText
         android:id="@+id/password_toggle"
@@ -39,6 +43,7 @@
     <Button
         android:id="@+id/btnSignIn"
         style="@style/AppButton"
+        android:layout_gravity="center"
         android:text="Login" />
 
     <TextView
@@ -47,6 +52,7 @@
         style="@style/AppLink"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center"
         android:layout_marginTop="25dp"/>
 
 </LinearLayout>

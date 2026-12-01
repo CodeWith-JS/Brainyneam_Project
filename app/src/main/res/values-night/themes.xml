@@ -9,26 +9,29 @@
 
         <item name="android:windowBackground">@color/night_app_background</item>
 
+        <item name="android:fontFamily">sans-serif</item>
 
     </style>
 
     <style name="Theme.BrainyneamProject" parent="Base.Theme.BrainyneamProject" />
 
 
+    <!-- NIGHT MODE ke liye sirf wahi styles hain jinke colors badalte hain.
+         AppPage aur AppButton values/themes.xml se aate hain. -->
 
     <style name="AppTitle">
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:gravity">center</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
+
         <item name="android:textSize">40sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/Color_Night_Title</item>
-        <item name="android:layout_marginBottom">70dp</item>
+        <item name="android:layout_marginBottom">50dp</item>
     </style>
 
 
     <style name="AppSubtitle">
-        <item name="android:fontFamily">sans-serif</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textSize">20sp</item>
@@ -40,7 +43,6 @@
 
 
     <style name="AppEditText">
-        <item name="android:fontFamily">sans-serif</item>
         <item name="android:layout_width">350dp</item>
         <item name="android:layout_height">50dp</item>
         <item name="android:layout_gravity">center</item>
@@ -56,14 +58,13 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+
     <style name="AppLink">
-        <item name="android:fontFamily">sans-serif</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">@color/Color_Night_Links</item>
         <item name="android:textStyle">bold</item>
     </style>
-
 
 </resources>
