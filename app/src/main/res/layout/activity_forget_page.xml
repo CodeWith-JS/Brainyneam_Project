@@ -3,14 +3,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/AppPage"
     android:id="@+id/main"
-    android:paddingTop="50dp"
+    android:gravity="center"
     tools:context=".Forget_Page">
 
     <TextView
         style="@style/AppTitle"
         android:text="Forget Password"
         android:layout_gravity="center"
-        android:paddingTop="150dp"/>
+        />
 
     <EditText
         android:id="@+id/email"

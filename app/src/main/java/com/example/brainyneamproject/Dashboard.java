@@ -14,6 +14,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
 public class Dashboard extends AppCompatActivity {
 
     Button btnDeleteProfile, btnLogout, btnProfile, btnCategory, btnWishlist;
@@ -35,11 +37,7 @@ public class Dashboard extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_dashboard);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+
 
         // database open/create + table create
         db = openOrCreateDatabase(Constaint.DBNAME, MODE_PRIVATE, null);
@@ -62,7 +60,7 @@ public class Dashboard extends AppCompatActivity {
 
 
         btnDeleteProfile.setOnClickListener(view ->
-                new AlertDialog.Builder(Dashboard.this)
+                new MaterialAlertDialogBuilder(this)
                         .setTitle("Delete Profile")
                         .setMessage("Are you sure you want to delete your account? ")
                         .setPositiveButton("Delete", (dialog, which) -> deleteProfile())

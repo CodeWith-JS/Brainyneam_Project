@@ -3,14 +3,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/AppPage"
     android:id="@+id/main"
-    android:paddingTop="50dp"
+    android:gravity="center"
     tools:context=".Login_Page">
 
 
     <TextView
         style="@style/AppTitle"
-
-        android:paddingTop="150dp"
         android:text="Login Here" />
 
     <TextView
