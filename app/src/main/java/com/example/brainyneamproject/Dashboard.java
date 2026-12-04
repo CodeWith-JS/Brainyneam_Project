@@ -64,7 +64,7 @@ public class Dashboard extends AppCompatActivity {
         btnDeleteProfile.setOnClickListener(view ->
                 new AlertDialog.Builder(Dashboard.this)
                         .setTitle("Delete Profile")
-                        .setMessage("Are you sure you want to delete your account? This cannot be undone.")
+                        .setMessage("Are you sure you want to delete your account? ")
                         .setPositiveButton("Delete", (dialog, which) -> deleteProfile())
                         .setNegativeButton("Cancel", null)
                         .show());
@@ -80,7 +80,7 @@ public class Dashboard extends AppCompatActivity {
                 Toast.makeText(Dashboard.this, "Wishlist - coming soon", Toast.LENGTH_SHORT).show());
     }
 
-    // user ko database se delete karke session clear karta hai
+    // user ko database se delete karke session clear
     private void deleteProfile() {
         String email_text = sp.getString(Constaint.USER_EMAIL, "");
 
