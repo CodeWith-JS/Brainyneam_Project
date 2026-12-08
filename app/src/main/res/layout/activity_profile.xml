@@ -17,6 +17,7 @@
         style="@style/AppEditText"
         android:hint="Name"
         android:inputType="textPersonName"
+        android:enabled="false"
         android:drawableStart="@drawable/user_svgrepo_com" />
 
 
@@ -25,8 +26,7 @@
         style="@style/AppEditText"
         android:hint="Email"
         android:inputType="textEmailAddress"
-        android:focusable="false"
-        android:cursorVisible="false"
+        android:enabled="false"
         android:drawableStart="@drawable/email_svgrepo_com" />
 
     <EditText
@@ -35,12 +35,35 @@
         android:hint="Contact Number"
         android:inputType="phone"
         android:maxLength="10"
+        android:enabled="false"
         android:drawableStart="@drawable/phone_svgrepo_com" />
+
+
+    <EditText
+        android:id="@+id/profileNewPassword"
+        style="@style/AppEditText"
+        android:hint="New Password "
+        android:inputType="textPassword"
+        android:visibility="gone" />
+
+    <EditText
+        android:id="@+id/profileConfirmPassword"
+        style="@style/AppEditText"
+        android:hint="Confirm Password"
+        android:inputType="textPassword"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/btnEditProfile"
+        style="@style/AppButton"
+        android:layout_gravity="center"
+        android:text="Edit Profile" />
 
     <Button
         android:id="@+id/btnUpdateProfile"
         style="@style/AppButton"
         android:layout_gravity="center"
+        android:visibility="gone"
         android:text="Update Profile" />
 
     <TextView

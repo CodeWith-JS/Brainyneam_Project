@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -18,8 +19,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class Profile extends AppCompatActivity {
 
-    EditText profileName, profileEmail, profileContact;
-    Button btnUpdateProfile;
+    EditText profileName, profileEmail, profileContact, profileNewPassword, profileConfirmPassword;
+    Button btnEditProfile, btnUpdateProfile;
     TextView btnBackProfile;
     SQLiteDatabase db;
     SharedPreferences sp;
@@ -30,7 +31,7 @@ public class Profile extends AppCompatActivity {
 
         sp = getSharedPreferences(Constaint.PREF, MODE_PRIVATE);
 
-        // login nahi hai to seedha Login page pe bhej do
+        // login nahi hai to seedha Login page pe bhej dega
         if (sp.getString(Constaint.USER_EMAIL, null) == null) {
             Intent login = new Intent(Profile.this, Login_Page.class);
             login.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -54,18 +55,28 @@ public class Profile extends AppCompatActivity {
         profileName = findViewById(R.id.profileName);
         profileEmail = findViewById(R.id.profileEmail);
         profileContact = findViewById(R.id.profileContact);
+        profileNewPassword = findViewById(R.id.profileNewPassword);
+        profileConfirmPassword = findViewById(R.id.profileConfirmPassword);
+        btnEditProfile = findViewById(R.id.btnEditProfile);
         btnUpdateProfile = findViewById(R.id.btnUpdateProfile);
         btnBackProfile = findViewById(R.id.btnBackProfile);
 
-        // login ke time save hua data screen pe dikhao
         profileName.setText(sp.getString(Constaint.USER_NAME, ""));
         profileEmail.setText(sp.getString(Constaint.USER_EMAIL, ""));
         profileContact.setText(sp.getString(Constaint.USER_CONTACT, ""));
 
-        // ---------- UPDATE PROFILE ----------
+
+        setEditMode(false);
+
+
+        btnEditProfile.setOnClickListener(view -> setEditMode(true));
+
+
         btnUpdateProfile.setOnClickListener(view -> {
             String name_text = profileName.getText().toString().trim();
             String number_text = profileContact.getText().toString().trim();
+            String newPass = profileNewPassword.getText().toString().trim();
+            String confirmPass = profileConfirmPassword.getText().toString().trim();
             String email_text = sp.getString(Constaint.USER_EMAIL, "");
 
             // validation
@@ -90,7 +101,32 @@ public class Profile extends AppCompatActivity {
                 return;
             }
 
-            // contect check
+
+            boolean changePassword = !newPass.isEmpty() || !confirmPass.isEmpty();
+            if (changePassword) {
+                if (newPass.isEmpty()) {
+                    profileNewPassword.setError("Enter New Password");
+                    profileNewPassword.requestFocus();
+                    return;
+                }
+                if (newPass.length() < 6) {
+                    profileNewPassword.setError("Password must be at least 6 characters");
+                    profileNewPassword.requestFocus();
+                    return;
+                }
+                if (confirmPass.isEmpty()) {
+                    profileConfirmPassword.setError("Enter Confirm Password");
+                    profileConfirmPassword.requestFocus();
+                    return;
+                }
+                if (!newPass.equals(confirmPass)) {
+                    profileConfirmPassword.setError("Password does not match");
+                    profileConfirmPassword.requestFocus();
+                    return;
+                }
+            }
+
+            // contact check
             String checkContact = "SELECT * FROM user WHERE contact = ? AND email != ?";
             Cursor cursor = db.rawQuery(checkContact, new String[]{number_text, email_text});
 
@@ -101,18 +137,49 @@ public class Profile extends AppCompatActivity {
             } else {
                 cursor.close();
 
-                String updateUser = "UPDATE user SET name = ?, contact = ? WHERE email = ?";
-                db.execSQL(updateUser, new Object[]{name_text, number_text, email_text});
+                if (changePassword) {
+                    String updateUser = "UPDATE user SET name = ?, contact = ?, password = ? WHERE email = ?";
+                    db.execSQL(updateUser, new Object[]{name_text, number_text, newPass, email_text});
+                } else {
+                    String updateUser = "UPDATE user SET name = ?, contact = ? WHERE email = ?";
+                    db.execSQL(updateUser, new Object[]{name_text, number_text, email_text});
+                }
 
-                // session me bhi naya data save karo
-                sp.edit().putString(Constaint.USER_NAME, name_text).commit();
-                sp.edit().putString(Constaint.USER_CONTACT, number_text).commit();
+                // session me bhi naya data save karega
+                sp.edit()
+                        .putString(Constaint.USER_NAME, name_text)
+                        .putString(Constaint.USER_CONTACT, number_text)
+                        .commit();
 
                 Toast.makeText(Profile.this, "Profile updated successfully", Toast.LENGTH_SHORT).show();
-                finish();   // wapas Dashboard
+
+
+                setEditMode(false);
             }
         });
 
         btnBackProfile.setOnClickListener(view -> finish());
+    }
+
+
+    private void setEditMode(boolean edit) {
+        profileName.setEnabled(edit);
+        profileContact.setEnabled(edit);
+        profileEmail.setEnabled(false);
+
+        profileNewPassword.setText("");
+        profileConfirmPassword.setText("");
+        profileNewPassword.setError(null);
+        profileConfirmPassword.setError(null);
+
+        profileNewPassword.setVisibility(edit ? View.VISIBLE : View.GONE);
+        profileConfirmPassword.setVisibility(edit ? View.VISIBLE : View.GONE);
+
+        btnEditProfile.setVisibility(edit ? View.GONE : View.VISIBLE);
+        btnUpdateProfile.setVisibility(edit ? View.VISIBLE : View.GONE);
+
+        if (edit) {
+            profileName.requestFocus();
+        }
     }
 }
