@@ -71,9 +71,11 @@ public class Dashboard extends AppCompatActivity {
         btnProfile.setOnClickListener(view ->
                 startActivity(new Intent(Dashboard.this, Profile.class)));
 
-        //baad me create
+
         btnCategory.setOnClickListener(view ->
-                Toast.makeText(Dashboard.this, "Category - coming soon", Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(Dashboard.this, Category.class)));
+
+        //baad me create
         btnWishlist.setOnClickListener(view ->
                 Toast.makeText(Dashboard.this, "Wishlist - coming soon", Toast.LENGTH_SHORT).show());
     }

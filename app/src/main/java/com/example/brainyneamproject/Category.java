@@ -7,8 +7,19 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 public class Category extends AppCompatActivity {
+
+    int[] idArray = {1, 2, 3};
+    String[] nameArray = {"Electronics", "Books", "Clothes"};
+
+    // drawable se image select karo
+    int[] imageArray = {R.drawable.mobiles,R.drawable.laptop,R.drawable.headphones};
+
+    RecyclerView recyclerView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,5 +31,16 @@ public class Category extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        recyclerView = findViewById(R.id.category_recycler_view);
+
+          recyclerView.setLayoutManager(new LinearLayoutManager(Category.this));
+//            recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
+//          recyclerView.setLayoutManager(new StaggeredGridLayoutManager(3, StaggeredGridLayoutManager.HORIZONTAL));
+
+        CategoryAdapter adapter = new CategoryAdapter(Category.this, idArray, nameArray, imageArray);
+        recyclerView.setAdapter(adapter);
     }
 }
+
+
