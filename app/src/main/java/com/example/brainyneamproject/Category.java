@@ -13,11 +13,12 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 public class Category extends AppCompatActivity {
 
+    // ids must match categoryIdArray in Subcategory.java (1 = Electronics, 2 = Clothes, 3 = Books)
     int[] idArray = {1, 2, 3};
-    String[] nameArray = {"Electronics", "Books", "Clothes"};
+    String[] nameArray = {"Electronics", "Clothes", "Books"};
 
-    // drawable se image select karo
-    int[] imageArray = {R.drawable.mobiles,R.drawable.laptop,R.drawable.headphones};
+    // drawable se image select karo (same order as nameArray)
+    int[] imageArray = {R.drawable.mobiles, R.drawable.shirt, R.drawable.fiction};
 
     RecyclerView recyclerView;
 
@@ -34,13 +35,11 @@ public class Category extends AppCompatActivity {
 
         recyclerView = findViewById(R.id.category_recycler_view);
 
-          recyclerView.setLayoutManager(new LinearLayoutManager(Category.this));
-//            recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
-//          recyclerView.setLayoutManager(new StaggeredGridLayoutManager(3, StaggeredGridLayoutManager.HORIZONTAL));
+        recyclerView.setLayoutManager(new LinearLayoutManager(Category.this));
+//        recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
+//        recyclerView.setLayoutManager(new StaggeredGridLayoutManager(3, StaggeredGridLayoutManager.HORIZONTAL));
 
         CategoryAdapter adapter = new CategoryAdapter(Category.this, idArray, nameArray, imageArray);
         recyclerView.setAdapter(adapter);
     }
 }
-
-
