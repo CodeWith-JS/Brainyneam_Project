@@ -12,17 +12,15 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
+
 public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHolder> {
     Context context;
-    int[] idArray, imageArray;
-    String[] nameArray;
+    ArrayList<CategoryList> arrayList;
 
-    public CategoryAdapter(Context context, int[] idArray, String[] nameArray, int[] imageArray) {
+    public CategoryAdapter(Context context, ArrayList<CategoryList> arrayList) {
         this.context = context;
-        this.idArray = idArray;
-        this.nameArray = nameArray;
-        this.imageArray = imageArray;
-
+        this.arrayList = arrayList;
     }
 
     @NonNull
@@ -36,6 +34,7 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHo
         ImageView image;
         TextView name;
         Button btnSub;
+
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             image = itemView.findViewById(R.id.item_category_image);
@@ -46,20 +45,20 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHo
 
     @Override
     public void onBindViewHolder(@NonNull CategoryAdapter.ViewHolder holder, int position) {
-        holder.image.setImageResource(imageArray[position]);
-        holder.name.setText(nameArray[position]);
+        holder.image.setImageResource(arrayList.get(position).getImage());
+        holder.name.setText(arrayList.get(position).getName());
 
-        // Sub Category button -> open Subcategory page with this category's id
+        // Sub Category button -> is category ki id ke saath Subcategory page khulega
         holder.btnSub.setOnClickListener(view -> {
             Intent intent = new Intent(context, Subcategory.class);
-            intent.putExtra("categoryId", idArray[position]);
-            intent.putExtra("categoryName", nameArray[position]);
+            intent.putExtra("categoryId", arrayList.get(position).getId());
+            intent.putExtra("categoryName", arrayList.get(position).getName());
             context.startActivity(intent);
         });
     }
 
     @Override
     public int getItemCount() {
-        return idArray.length;
+        return arrayList.size();
     }
 }

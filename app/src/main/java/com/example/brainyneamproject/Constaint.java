@@ -16,4 +16,14 @@ public class Constaint
     public static final String CREATE_USER_TABLE =
             "CREATE TABLE IF NOT EXISTS user(userid INTEGER PRIMARY KEY AUTOINCREMENT, " +
                     "name VARCHAR(50), email VARCHAR(30), contact VARCHAR(10), password VARCHAR(20))";
+
+    // category table create karne ki query (categoryImage me drawable ka naam save hoga)
+    public static final String CREATE_CATEGORY_TABLE =
+            "CREATE TABLE IF NOT EXISTS category(categoryId INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    "categoryName VARCHAR(20), categoryImage VARCHAR(100))";
+
+    // subcategory table create karne ki query
+    public static final String CREATE_SUBCATEGORY_TABLE =
+            "CREATE TABLE IF NOT EXISTS subcategory(subcategoryId INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    "categoryId INTEGER, subcategoryName VARCHAR(30), subcategoryImage VARCHAR(100))";
 }

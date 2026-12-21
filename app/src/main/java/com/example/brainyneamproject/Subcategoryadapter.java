@@ -14,14 +14,11 @@ import java.util.ArrayList;
 
 public class Subcategoryadapter extends RecyclerView.Adapter<Subcategoryadapter.ViewHolder> {
     Context context;
-    ArrayList<Integer> idList, imageList;
-    ArrayList<String> nameList;
+    ArrayList<SubcategoryList> arrayList;
 
-    public Subcategoryadapter(Context context, ArrayList<Integer> idList, ArrayList<String> nameList, ArrayList<Integer> imageList) {
+    public Subcategoryadapter(Context context, ArrayList<SubcategoryList> arrayList) {
         this.context = context;
-        this.idList = idList;
-        this.nameList = nameList;
-        this.imageList = imageList;
+        this.arrayList = arrayList;
     }
 
     @NonNull
@@ -34,6 +31,7 @@ public class Subcategoryadapter extends RecyclerView.Adapter<Subcategoryadapter.
     public class ViewHolder extends RecyclerView.ViewHolder {
         ImageView image;
         TextView name;
+
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             image = itemView.findViewById(R.id.item_subcategory_image);
@@ -43,12 +41,12 @@ public class Subcategoryadapter extends RecyclerView.Adapter<Subcategoryadapter.
 
     @Override
     public void onBindViewHolder(@NonNull Subcategoryadapter.ViewHolder holder, int position) {
-        holder.image.setImageResource(imageList.get(position));
-        holder.name.setText(nameList.get(position));
+        holder.image.setImageResource(arrayList.get(position).getImage());
+        holder.name.setText(arrayList.get(position).getName());
     }
 
     @Override
     public int getItemCount() {
-        return idList.size();
+        return arrayList.size();
     }
 }
