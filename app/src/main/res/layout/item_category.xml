@@ -37,6 +37,8 @@
         <Button
             android:id="@+id/item_category_btn_sub"
             style="@style/AppButton"
+            android:layout_width="150dp"
+            android:layout_height="50dp"
             android:text="View More"
             android:layout_gravity="center"
             android:layout_marginBottom="20dp"/>

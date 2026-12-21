@@ -11,6 +11,7 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import java.util.ArrayList;
 
@@ -74,7 +75,9 @@ public class Category extends AppCompatActivity {
         }
         category.close();
 
-        recyclerView.setLayoutManager(new LinearLayoutManager(Category.this));
+//        recyclerView.setLayoutManager(new LinearLayoutManager(Category.this));
+        recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
+//        recyclerView.setLayoutManager(new StaggeredGridLayoutManager(3, StaggeredGridLayoutManager.HORIZONTAL));
 
         CategoryAdapter adapter = new CategoryAdapter(Category.this, arrayList);
         recyclerView.setAdapter(adapter);
