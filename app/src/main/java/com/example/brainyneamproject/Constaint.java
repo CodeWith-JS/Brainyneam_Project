@@ -26,4 +26,10 @@ public class Constaint
     public static final String CREATE_SUBCATEGORY_TABLE =
             "CREATE TABLE IF NOT EXISTS subcategory(subcategoryId INTEGER PRIMARY KEY AUTOINCREMENT, " +
                     "categoryId INTEGER, subcategoryName VARCHAR(30), subcategoryImage VARCHAR(100))";
+
+    // product table create karne ki query
+    public static final String CREATE_PRODUCT_TABLE =
+            "CREATE TABLE IF NOT EXISTS product(prodId INTEGER PRIMARY KEY, subId INTEGER, " +
+                    "name VARCHAR(50), brand VARCHAR(30), image VARCHAR(100), prodDesc TEXT, " +
+                    "originalPrice INTEGER, discountPrice INTEGER)";
 }

@@ -88,7 +88,7 @@ public class Subcategory extends AppCompatActivity {
 
         recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
 
-        Subcategoryadapter adapter = new Subcategoryadapter(Subcategory.this, arrayList);
+        Subcategoryadapter adapter = new Subcategoryadapter(Subcategory.this, arrayList, Product.class);
         recyclerView.setAdapter(adapter);
     }
 }
