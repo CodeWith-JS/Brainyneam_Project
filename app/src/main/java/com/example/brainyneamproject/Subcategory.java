@@ -17,15 +17,29 @@ import java.util.ArrayList;
 
 public class Subcategory extends AppCompatActivity {
 
-    // ye arrays sirf pehli baar database me data insert karne ke liye hain
-    int[] subcategoryIdArray = {1, 2, 3, 4, 5, 6, 7, 8 , 9 , 10 , 11 , 12 };
-    int[] categoryIdArray = {1, 1, 1, 2, 2, 2, 3, 3, 3 , 4 , 4 , 4};
-    String[] subcategoryNameArray = {"Earbuds", "Headphones", "Mobile Phone",
-            "Shirts", "Jeans", "T-shirts",
-            "Fiction", "Horror", "Novel","sofa","dinnerset","chair"};
-    String[] subcategoryImageArray = {"earbuds", "headphone", "mobile",
-            "shirt", "jeans", "thsirt",
-            "fiction", "horror", "novel","sofa","dinnerset","chair"};   // drawable ke naam
+    // har row = ek subcategory
+    // {subcategoryId, categoryId, subcategoryName, subcategoryImage (drawable ka naam)}
+    Object[][] subcategories = {
+            // Electronics
+            {1, 1, "Earbuds", "earbuds"},
+            {2, 1, "Headphones", "headphone"},
+            {3, 1, "Mobile Phone", "mobile"},
+
+            // Clothes
+            {4, 2, "Shirts", "shirt"},
+            {5, 2, "Jeans", "jeans"},
+            {6, 2, "T-shirts", "thsirt"},
+
+            // Books
+            {7, 3, "Fiction", "fiction"},
+            {8, 3, "Horror", "horror"},
+            {9, 3, "Novel", "novel"},
+
+            // Furniture
+            {10, 4, "Sofa", "sofa"},
+            {11, 4, "Dinner Set", "dinnerset"},
+            {12, 4, "Chair", "chair"}
+    };
 
     RecyclerView recyclerView;
     TextView title;
@@ -56,16 +70,9 @@ public class Subcategory extends AppCompatActivity {
         db = openOrCreateDatabase(Constaint.DBNAME, MODE_PRIVATE, null);
         db.execSQL(Constaint.CREATE_SUBCATEGORY_TABLE);
 
-        // subcategory pehle se na ho tabhi insert karo
-        for (int i = 0; i < subcategoryIdArray.length; i++) {
-            String checkSub = "SELECT * FROM subcategory WHERE subcategoryName = ? AND categoryId = ?";
-            Cursor checkCursor = db.rawQuery(checkSub, new String[]{subcategoryNameArray[i], String.valueOf(categoryIdArray[i])});
-
-            if (checkCursor.getCount() == 0) {
-                String insertSub = "INSERT INTO subcategory(subcategoryId, categoryId, subcategoryName, subcategoryImage) VALUES(?, ?, ?, ?)";
-                db.execSQL(insertSub, new Object[]{subcategoryIdArray[i], categoryIdArray[i], subcategoryNameArray[i], subcategoryImageArray[i]});
-            }
-            checkCursor.close();
+        // saari subcategory insert (same id ho to update ho jayegi)
+        for (Object[] subcategory : subcategories) {
+            db.execSQL("INSERT OR REPLACE INTO subcategory VALUES(?, ?, ?, ?)", subcategory);
         }
 
         // sirf selected category ke subcategory fetch

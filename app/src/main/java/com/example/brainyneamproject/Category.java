@@ -9,7 +9,6 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
@@ -17,11 +16,14 @@ import java.util.ArrayList;
 
 public class Category extends AppCompatActivity {
 
-    // ids must match categoryId in subcategory table (1 = Electronics, 2 = Clothes, 3 = Books)
-    // ye arrays sirf pehli baar database me data insert karne ke liye hain
-    int[] idArray = {1, 2, 3, 4 };
-    String[] nameArray = {"Electronics", "Clothes", "Books","Furniture"};
-    String[] imageArray = {"mobiles", "shirt", "fiction","furniture"};   // drawable ke naam
+    // har row = ek category
+    // {categoryId, categoryName, categoryImage (drawable ka naam)}
+    Object[][] categories = {
+            {1, "Electronics", "mobiles"},
+            {2, "Clothes", "shirt"},
+            {3, "Books", "fiction"},
+            {4, "Furniture", "furniture"}
+    };
 
     RecyclerView recyclerView;
     SQLiteDatabase db;
@@ -45,16 +47,9 @@ public class Category extends AppCompatActivity {
         db.execSQL(Constaint.CREATE_USER_TABLE);
         db.execSQL(Constaint.CREATE_CATEGORY_TABLE);
 
-        // category pehle se na ho tabhi insert karo
-        for (int i = 0; i < idArray.length; i++) {
-            String checkCategory = "SELECT * FROM category WHERE categoryName = ?";
-            Cursor checkCursor = db.rawQuery(checkCategory, new String[]{nameArray[i]});
-
-            if (checkCursor.getCount() == 0) {
-                String insertCategory = "INSERT INTO category(categoryId, categoryName, categoryImage) VALUES(?, ?, ?)";
-                db.execSQL(insertCategory, new Object[]{idArray[i], nameArray[i], imageArray[i]});
-            }
-            checkCursor.close();
+        // saari category insert (same id ho to update ho jayegi)
+        for (Object[] row : categories) {
+            db.execSQL("INSERT OR REPLACE INTO category VALUES(?, ?, ?)", row);
         }
 
         // database se category fetch
@@ -75,7 +70,6 @@ public class Category extends AppCompatActivity {
         }
         category.close();
 
-//        recyclerView.setLayoutManager(new LinearLayoutManager(Category.this));
         recyclerView.setLayoutManager(new StaggeredGridLayoutManager(2, StaggeredGridLayoutManager.VERTICAL));
 //        recyclerView.setLayoutManager(new StaggeredGridLayoutManager(3, StaggeredGridLayoutManager.HORIZONTAL));
 

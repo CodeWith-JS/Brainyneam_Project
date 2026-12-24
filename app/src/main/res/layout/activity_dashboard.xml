@@ -19,35 +19,35 @@
   <Button
       android:id="@+id/btndeleteprofile"
       style="@style/AppButton"
-      android:text="delete profile"
+      android:text="Delete Profile"
       android:layout_marginTop="15dp"
       android:layout_gravity="center"/>
 
   <Button
       android:id="@+id/btnlogoutprofile"
       style="@style/AppButton"
-      android:text="logout"
+      android:text="Logout"
       android:layout_marginTop="15dp"
       android:layout_gravity="center"/>
 
   <Button
       android:id="@+id/btnprofile"
       style="@style/AppButton"
-      android:text="profile"
+      android:text="Profile"
       android:layout_marginTop="15dp"
       android:layout_gravity="center"/>
 
   <Button
       android:id="@+id/btncategory"
       style="@style/AppButton"
-      android:text="category"
+      android:text="Category"
       android:layout_marginTop="15dp"
       android:layout_gravity="center"/>
 
   <Button
       android:id="@+id/btnwishlist"
       style="@style/AppButton"
-      android:text="wishlist"
+      android:text="Wishlist"
       android:layout_marginTop="15dp"
       android:layout_gravity="center"/>
 
